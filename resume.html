@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder - resuME</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" sizes="32x32">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #93c5fd, #e0f2fe);
+      color: #333;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      padding: 10px;
+      text-transform: uppercase;
+    }
+
+    nav ul li a:hover {
+      background-color: #1e40af;
+      border-radius: 5px;
+    }
+
+    /* Resume Builder Section */
+    .resume-builder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 100px 20px 40px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #1e293b;
+      text-align: center;
+    }
+
+    .resume-builder h1 {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .resume-builder p {
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      line-height: 1.8;
+    }
+
+    /* Centering Form Container */
+    .form-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 160px); /* Account for header + top section */
+      padding: 40px 20px;
+    }
+
+    /* Resume Form */
+    .resume-form {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      max-width: 700px;
+      width: 100%;
+    }
+
+    .resume-form input,
+    .resume-form textarea,
+    .resume-form select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .resume-form button {
+      width: 100%;
+      padding: 14px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .resume-form button:hover {
+      background-color: #1e40af;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1e3a8a;
+      color: white;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .resume-form {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav>
+	 <div class="nav-container">
+      <ul class="nav-left">
+        <li class="logo">
+          <img src="images/favicon.png" alt="Logo" />
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="resume.html">Resume Builder</a></li>
+        <li><a href="templates.html">Templates</a></li>
+      </ul>
+	 </div>
+    </nav>
+  </header>
+
+  <!-- Resume Builder Section -->
+  <div class="resume-builder">
+    <h1>Build Your Professional Resume</h1>
+    <p>
+      Create a standout resume with ease using our intuitive Resume Builder. Simply fill out the form below and download your polished, professional resume.
+    </p>
+  </div>
+
+  <!-- Centered Resume Form -->
+  <div class="form-container">
+    <div class="resume-form">
+      <h2>Fill Out Your Details</h2>
+      <form id="resume-form" onsubmit="event.preventDefault(); validateForm();">
+        <label for="template">Choose Layout Template</label>
+        <select name="template" id="template">
+          <option value="classic">Classic</option>
+          <option value="modern">Modern</option>
+          <option value="creative">Creative</option>
+          <option value="minimalist">Minimalist</option>
+        </select>
+
+        <label for="name">Full Name *</label>
+        <input type="text" name="name" required />
+
+        <label for="email">Email *</label>
+        <input type="email" name="email" required />
+
+        <label for="phone">Phone Number *</label>
+        <input type="text" name="phone" pattern="[0-9]{10}" title="Enter a 10-digit phone number" required />
+
+        <label for="objective">Career Objective *</label>
+        <textarea name="objective" rows="3" required></textarea>
+
+        <label for="school">School (10th Grade) *</label>
+        <input type="text" name="school" required />
+        <label for="school-score">Score/Percentage *</label>
+        <input type="text" name="school-score" required />
+
+        <label for="highschool">High School (12th Grade) *</label>
+        <input type="text" name="highschool" required />
+        <label for="highschool-score">Score/Percentage *</label>
+        <input type="text" name="highschool-score" required />
+
+        <label for="college">College *</label>
+        <input type="text" name="college" required />
+        <label for="college-score">Score/Percentage *</label>
+        <input type="text" name="college-score" required />
+
+        <label for="experience">Experience</label>
+        <textarea name="experience" rows="3"></textarea>
+
+        <label for="projects">Projects</label>
+        <textarea name="projects" rows="3"></textarea>
+
+        <label for="certifications">Certifications</label>
+        <textarea name="certifications" rows="2"></textarea>
+
+        <label for="extracurricular">Extra Curricular Achievements</label>
+        <textarea name="extracurricular" rows="2"></textarea>
+
+        <label for="skills">Skills *</label>
+        <textarea name="skills" rows="2" required></textarea>
+
+        <button type="submit">Download Resume</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 resuME. All rights reserved.</p>
+    <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+  </footer>
+
+  <script>
+    function validateForm() {
+      const form = document.getElementById('resume-form');
+      const data = new FormData(form);
+
+      const requiredFields = ['name', 'email', 'phone', 'objective', 'school', 'school-score', 'highschool', 'highschool-score', 'college', 'college-score', 'skills'];
+      for (let field of requiredFields) {
+        if (!data.get(field) || data.get(field).trim() === '') {
+          alert(`Please fill out the required field: ${field}`);
+          return;
+        }
+      }
+
+      const phone = data.get('phone');
+      if (!/^\d{10}$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number.');
+        return;
+      }
+
+      const email = data.get('email');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      generatePDF(data);
+    }
+
+    async function generatePDF(data) {
+      const { jsPDF } = window.jspdf;
+      const layout = data.get('template');
+      const doc = new jsPDF();
+      let y = 20;
+
+      let headerColor = [37, 99, 235];
+      let headerTextColor = [255, 255, 255];
+      let sectionBg = [224, 242, 254];
+      let sectionTextColor = [30, 58, 138];
+      let fontSize = 12;
+      let fontStyle = 'normal';
+      let fontName = 'helvetica';
+
+      if (layout === 'classic') {
+        headerColor = [0, 0, 0];
+        headerTextColor = [255, 255, 255];
+        sectionBg = [240, 240, 240];
+        sectionTextColor = [0, 0, 0];
+        fontSize = 11;
+        fontStyle = 'bold';
+        fontName = 'times';
+      } else if (layout === 'modern') {
+        headerColor = [25, 118, 210];
+        headerTextColor = [255, 255, 255];
+        sectionBg = [227, 242, 253];
+        sectionTextColor = [13, 71, 161];
+        fontSize = 13;
+        fontStyle = 'normal';
+        fontName = 'helvetica';
+      } else if (layout === 'creative') {
+        headerColor = [102, 51, 153];
+        headerTextColor = [255, 255, 255];
+        sectionBg = [255, 245, 235];
+        sectionTextColor = [139, 0, 139];
+        fontSize = 14;
+        fontStyle = 'italic';
+        fontName = 'courier';
+      } else if (layout === 'minimalist') {
+        headerColor = [240, 240, 240];
+        headerTextColor = [50, 50, 50];
+        sectionBg = [255, 255, 255];
+        sectionTextColor = [100, 100, 100];
+        fontSize = 11;
+        fontStyle = 'normal';
+        fontName = 'helvetica';
+      }
+
+      doc.setFont(fontName, fontStyle);
+      doc.setFillColor(...headerColor);
+      doc.rect(0, 0, 210, 20, 'F');
+      doc.setTextColor(...headerTextColor);
+      doc.setFontSize(16);
+      doc.text(data.get('name'), 105, 13, { align: 'center' });
+
+      doc.setTextColor(0, 0, 0);
+      doc.setFontSize(11);
+      y += 10;
+      doc.text(`Email: ${data.get('email')} | Phone: ${data.get('phone')}`, 10, y); y += 10;
+
+      const addSection = (title, content) => {
+        if (!content || content.trim() === '') return;
+        y += 5;
+        doc.setFillColor(...sectionBg);
+        doc.rect(10, y, 190, 8, 'F');
+        doc.setTextColor(...sectionTextColor);
+        doc.setFontSize(fontSize + 1);
+        doc.text(title, 12, y + 6);
+        y += 10;
+        doc.setTextColor(0, 0, 0);
+        doc.setFontSize(fontSize);
+        const split = doc.splitTextToSize(content, 190);
+        doc.text(split, 12, y);
+        y += split.length * 6;
+      };
+
+      addSection('Career Objective', data.get('objective'));
+      addSection('Education - School (10th)', `${data.get('school')} - ${data.get('school-score')}`);
+      addSection('Education - High School (12th)', `${data.get('highschool')} - ${data.get('highschool-score')}`);
+      addSection('Education - College', `${data.get('college')} - ${data.get('college-score')}`);
+      addSection('Experience', data.get('experience'));
+      addSection('Projects', data.get('projects'));
+      addSection('Certifications', data.get('certifications'));
+      addSection('Extra Curricular', data.get('extracurricular'));
+      addSection('Skills', data.get('skills'));
+
+      doc.save(`${data.get('name')}-Resume.pdf`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>resuME - Professional Resume Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Leckerli+One&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/favicon.png" sizes="32x32">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #93c5fd, #e0f2fe);
+      color: #333;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      padding: 10px;
+      text-transform: uppercase;
+    }
+
+    nav ul li a:hover {
+      background-color: #1e40af;
+      border-radius: 5px;
+    }
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      text-align: center;
+      color: #1e293b;
+    }
+    .hero h1 {
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+    .cta-button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .cta-button:hover {
+      background-color: #1e40af;
+    }
+    
+    /* Features Section */
+    .features {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 50px 20px;
+      background: #f7fafc;
+      color: #333;
+    }
+    .feature {
+      text-align: center;
+      width: 30%;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .feature i {
+      font-size: 40px;
+      color: #2563eb;
+      margin-bottom: 10px;
+    }
+    .feature h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    .feature p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1e3a8a;
+      color: white;
+      font-size: 14px;
+    }
+    footer a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+      .feature {
+        width: 80%;
+        margin-bottom: 20px;
+      }
+    }
+	@import url('https://fonts.googleapis.com/css2?family=Leckerli+One&display=swap');
+
+    .highlight {
+    font-family: 'Leckerli One', cursive;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav>
+	 <div class="nav-container">
+      <ul class="nav-left">
+        <li class="logo">
+          <img src="images/favicon.png" alt="Logo" />
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+		<li><a href="resume.html">Resume Builder</a></li>
+		<li><a href="templates.html">Templates</a></li>
+      </ul>
+	 </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div>
+      <h1>Welcome to <span class="highlight">resuME</span></h1>
+      <p>Your Professional Resume Builder</p>
+      <button class="cta-button" onclick="window.location.href='resume.html'">Create Your Resume</button>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="features">
+    <div class="feature">
+      <i class="fas fa-pencil-alt"></i>
+      <h3>Easy to Use</h3>
+      <p>Build a professional resume with just a few clicks. Select your layout and fill in your details.</p>
+    </div>
+    <div class="feature">
+      <i class="fas fa-download"></i>
+      <h3>Download Anytime</h3>
+      <p>Once you're done, download your resume in PDF format to use for job applications.</p>
+    </div>
+    <div class="feature">
+      <i class="fas fa-briefcase"></i>
+      <h3>Professional Templates</h3>
+      <p>Choose from a variety of professionally designed resume templates that suit your career path.</p>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 resuME. All rights reserved.</p>
+    <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - resuME</title>
+  <link href="https://fonts.googleapis.com/css2?family=Leckerli+One&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/favicon.png" sizes="32x32">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #4fa3f7, #1e3a8a);
+      color: #fff;
+    }
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      padding: 10px;
+      text-transform: uppercase;
+    }
+
+    nav ul li a:hover {
+      background-color: #1e40af;
+      border-radius: 5px;
+    }
+
+    /* About Us Section */
+    .about-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #1e293b;
+      text-align: center;
+    }
+    .about-section h1 {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .about-section p {
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      line-height: 1.8;
+    }
+
+    /* Team Section */
+    .team-section {
+      padding: 60px 20px;
+      background: #4fa3f7;
+      color: #333;
+    }
+    .team-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+    .team-member {
+      width: 250px;
+      text-align: center;
+      margin: 20px;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    .team-member img {
+      width: 150px;
+      height: 150px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .team-member h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .team-member p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1e3a8a;
+      color: white;
+      font-size: 14px;
+    }
+    footer a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+      nav .nav-left {
+        margin-bottom: 10px;
+      }
+      .team-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav>
+	 <div class="nav-container">
+      <ul class="nav-left">
+        <li class="logo">
+          <img src="images/favicon.png" alt="Logo" />
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="resume.html">Resume Builder</a></li>
+        <li><a href="templates.html">Templates</a></li>
+      </ul>
+	 </div>
+    </nav>
+  </header>
+
+  <!-- About Us Section -->
+  <div class="about-section">
+    <h1>About Us</h1>
+    <p>
+      Welcome to **resuME**, a platform dedicated to helping individuals build professional resumes with ease. Our mission is to provide an easy-to-use tool that enables users to create customized resumes that stand out in today's competitive job market.
+    </p>
+    <p>
+      Whether you're a student applying for internships, a professional looking for a career change, or someone preparing for your next big opportunity, **resuME** is here to help you craft a resume that reflects your skills, experience, and accomplishments.
+    </p>
+  </div>
+
+  <!-- Team Section -->
+  <div class="team-section">
+    <h2>Meet the Team</h2>
+    <div class="team-container">
+      <div class="team-member">
+        <img src="images/Mentor.jpg" alt="Mahesh Balgol">
+        <h3>Mahesh Balgol</h3>
+        <p>Mentor & Guide</p>
+      </div>
+	  <div class="team-member">
+        <img src="images/CEO.jpg" alt="C.V.S.Charan Royal">
+        <h3>C.V.S.Charan Royal</h3>
+        <p>CEO & Co-Founder</p>
+      </div>
+      <div class="team-member">
+        <img src="images/CF1.jpg" alt="M.Goutham">
+        <h3>M.Goutham</h3>
+        <p>Co-Founder</p>
+      </div>
+      <div class="team-member">
+        <img src="images/CF2.jpg" alt="Vicky Kumar">
+        <h3>Vicky Kumar</h3>
+        <p>Co-Founder</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 resuME. All rights reserved.</p>
+    <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+  </footer>
+
+</body>
+</html>
